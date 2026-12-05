@@ -10,6 +10,7 @@ import (
 	"strings"
 
 	"github.com/ok01oke/hackathon-backend/internal/auth"
+	"github.com/ok01oke/hackathon-backend/internal/items"
 	"github.com/ok01oke/hackathon-backend/internal/profile"
 	"time"
 
@@ -42,16 +43,19 @@ func main() {
 		log.Printf("Firebase initialization: %v", err)
 	}
 	mux := http.NewServeMux()
-	var me http.Handler = profile.API{DB: db, VerifyUID: func(ctx context.Context, token string) (string, error) {
+	verify := func(ctx context.Context, token string) (string, error) {
 		return auth.VerifyUID(ctx, client, token)
-	}}
+	}
+	var me http.Handler = profile.API{DB: db, VerifyUID: verify}
 	if err != nil {
+		verify = nil
 		me = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			w.Header().Set("Content-Type", "application/json")
 			w.WriteHeader(http.StatusServiceUnavailable)
 			json.NewEncoder(w).Encode(map[string]any{"error": map[string]string{"code": "AUTH_UNAVAILABLE", "message": "認証を利用できません"}})
 		})
 	}
+	items.API{DB: db, VerifyUID: verify}.Register(mux)
 	mux.Handle("GET /me", me)
 	mux.Handle("POST /me/profile", me)
 
