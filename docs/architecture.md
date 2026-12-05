@@ -101,9 +101,10 @@ sequenceDiagram
 | 工程 | 確認すること |
 |---|---|
 | Go単体 | Cloud Runに最小のGoを公開し、GET /health が200を返す |
-| Reactとの疎通 | VercelのReactが公開APIを呼べる。オリジンと認証ヘッダーの許可を確認 |
+| Reactとの疎通 | Vercel上のReactから `GET /health` を呼び、ブラウザで応答を読める |
+| プロフィールAPIの受入条件 | Vercel上でログインし、Firebase IDトークンを付けて `POST /me/profile` にJSONを送る。`OPTIONS` の事前確認でVercelのオリジン、POST、`Authorization` と `Content-Type` が許可され、Reactで初回登録の201と同じUIDでの再送の200の両方でプロフィールを読める |
 | DBとの疎通 | Cloud RunからCloud SQLでSELECT 1が実行できる。開発用DBで試し、接続情報は秘密として管理 |
-| DB構築 | users、items、purchases、conversations、messages の順にマイグレーションを適用 |
+| DB構築 | 新規DBは001で5テーブルを作成する。001適用後は下記の「出品リクエストIDの段階移行」に従う |
 | 外部サービス | Firebaseで取得したトークンをGoで検証できる。クラウドの実行権限でGeminiへの短いリクエストが通る |
 
 ReactにはAPIの公開URLとFirebaseのWeb用設定を置く。Go側のDB接続情報と外部サービスの資格情報はサーバー側で管理する。Goのログにはリクエストの結果や所要時間を記録し、トークンやDM本文は出力しない。GET /health はGoの疎通確認とし、DBとGeminiの接続確認は別に行う。
@@ -127,9 +128,10 @@ PRでGoの go test ./... とReactのビルドを実行する。最初の疎通�
 
 ## 7. 実装順
 
-1. Vercel・Cloud Run・Cloud SQLの疎通とDBマイグレーション
-2. Firebase認証・プロフィール・出品・商品閲覧
-3. 購入確定と同時購入テスト
-4. DMとアクセス制限
-5. AI説明文補助と公開環境でのデモ確認
+1. Vercel・Cloud Run・Cloud SQLの疎通を確認する。対象DBで001の適用状況を確認し、未適用なら001を適用してから002へ進む。001適用済みの環境は002から進める。
+2. Firebase認証とプロフィールAPIを実装し、Vercel上で上記のプロフィールAPIの受入条件を確認する。
+3. 002適用後に出品APIとReactを切り替え、商品閲覧を実装する。すべての出品の書き込み元が `client_request_id` を渡し、旧版の処理が完了したことを確認してから003を適用する。
+4. 購入確定と同時購入テスト
+5. DMとアクセス制限
+6. AI説明文補助と公開環境でのデモ確認
 
