@@ -14,11 +14,13 @@ import (
 	"unicode/utf8"
 
 	"github.com/go-sql-driver/mysql"
+	"github.com/ok01oke/hackathon-backend/internal/gemini"
 )
 
 type API struct {
-	DB        *sql.DB
-	VerifyUID func(context.Context, string) (string, error)
+	GenerateDraft func(context.Context, gemini.ProductNotes) (string, error)
+	DB            *sql.DB
+	VerifyUID     func(context.Context, string) (string, error)
 }
 
 type item struct {
@@ -66,6 +68,7 @@ func internal(w http.ResponseWriter, err error) {
 	fail(w, 500, "INTERNAL_ERROR", "商品情報を処理できませんでした")
 }
 func (api API) Register(mux *http.ServeMux) {
+	mux.HandleFunc("POST /items/description-draft", api.descriptionDraft)
 	mux.HandleFunc("GET /conversations", api.directMessages(api.conversations))
 	mux.HandleFunc("POST /items/{item_id}/messages", api.directMessages(api.sendMessage))
 	mux.HandleFunc("GET /conversations/{conversation_id}/messages", api.directMessages(api.history))
