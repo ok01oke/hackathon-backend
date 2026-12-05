@@ -7,6 +7,10 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"strings"
+
+	"github.com/ok01oke/hackathon-backend/internal/auth"
+	"github.com/ok01oke/hackathon-backend/internal/profile"
 	"time"
 
 	"github.com/go-sql-driver/mysql"
@@ -19,6 +23,7 @@ func main() {
 	config.Net = "unix"
 	config.Addr = os.Getenv("MYSQL_SOCKET")
 	config.DBName = os.Getenv("MYSQL_DATABASE")
+	config.ParseTime = true
 	config.Timeout = 5 * time.Second
 	config.AllowCleartextPasswords = true
 
@@ -28,7 +33,27 @@ func main() {
 	}
 	defer db.Close()
 
+	projectID := os.Getenv("FIREBASE_PROJECT_ID")
+	if projectID == "" {
+		projectID = "uttc-c10-aika-okemoto-2ebc45"
+	}
+	client, err := auth.NewClient(context.Background(), projectID)
+	if err != nil {
+		log.Printf("Firebase initialization: %v", err)
+	}
 	mux := http.NewServeMux()
+	var me http.Handler = profile.API{DB: db, VerifyUID: func(ctx context.Context, token string) (string, error) {
+		return auth.VerifyUID(ctx, client, token)
+	}}
+	if err != nil {
+		me = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			w.Header().Set("Content-Type", "application/json")
+			w.WriteHeader(http.StatusServiceUnavailable)
+			json.NewEncoder(w).Encode(map[string]any{"error": map[string]string{"code": "AUTH_UNAVAILABLE", "message": "認証を利用できません"}})
+		})
+	}
+	mux.Handle("GET /me", me)
+	mux.Handle("POST /me/profile", me)
 
 	mux.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodGet {
@@ -109,13 +134,34 @@ func main() {
 	}
 
 	log.Printf("Listening on port %s", port)
-	log.Fatal(http.ListenAndServe(":"+port, mux))
+	log.Fatal(http.ListenAndServe(":"+port, withCORS(mux)))
 }
 
 func setHeaders(w http.ResponseWriter) {
-	w.Header().Set(
-		"Access-Control-Allow-Origin",
-		"https://hackathon-frontend-seven-beta.vercel.app",
-	)
 	w.Header().Set("Content-Type", "application/json")
+}
+
+func withCORS(next http.Handler) http.Handler {
+	allowed := os.Getenv("CORS_ALLOWED_ORIGINS")
+	if allowed == "" {
+		allowed = "https://hackathon-frontend-seven-beta.vercel.app,http://localhost:5173,http://127.0.0.1:5173"
+	}
+	origins := map[string]bool{}
+	for _, origin := range strings.Split(allowed, ",") {
+		origins[strings.TrimSpace(origin)] = true
+	}
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Add("Vary", "Origin")
+		origin := r.Header.Get("Origin")
+		if origin != "" && origins[origin] {
+			w.Header().Set("Access-Control-Allow-Origin", origin)
+			if r.Method == http.MethodOptions {
+				w.Header().Set("Access-Control-Allow-Headers", "Authorization, Content-Type")
+				w.Header().Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+				w.WriteHeader(http.StatusNoContent)
+				return
+			}
+		}
+		next.ServeHTTP(w, r)
+	})
 }

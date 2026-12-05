@@ -1,0 +1,74 @@
+Project flea_market {
+  database_type: 'MySQL'
+  Note: 'Cloud SQL for MySQL。文字セットは utf8mb4。日時は Go が UTC で設定する。'
+}
+
+Table users {
+  id "bigint unsigned" [pk, not null, increment]
+  firebase_uid varchar(128) [not null, unique, note: 'Firebase UID。MySQLでは大小文字を区別する照合順序を指定']
+  display_name varchar(50) [not null, note: '1〜50文字']
+  created_at datetime [not null]
+}
+
+Table items {
+  id "bigint unsigned" [pk, not null, increment]
+  seller_id "bigint unsigned" [not null]
+  client_request_id char(36) [not null, note: '003適用後。002ではNULL許容。ASCII / ascii_bin']
+  title varchar(100) [not null, note: '1〜100文字']
+  description text [not null, note: '1〜2,000文字。AI下書きは出品者が確認し、公開時に確定した説明を保存']
+  price_yen "int unsigned" [not null]
+  image_url varchar(2048) [null, default: null, note: '任意・1枚']
+  created_at datetime [not null]
+
+  indexes {
+    (seller_id, client_request_id) [unique, name: 'uq_items_seller_request']
+    (created_at, id)
+  }
+
+  checks {
+    `price_yen > 0` [name: 'chk_items_price_positive']
+  }
+}
+
+Table purchases {
+  id "bigint unsigned" [pk, not null, increment]
+  item_id "bigint unsigned" [not null, unique, note: '商品につき購入は最大1件']
+  buyer_id "bigint unsigned" [not null]
+  price_yen "int unsigned" [not null, note: '購入確定時の価格']
+  purchased_at datetime [not null]
+
+  checks {
+    `price_yen > 0` [name: 'chk_purchases_price_positive']
+  }
+}
+
+Table conversations {
+  id "bigint unsigned" [pk, not null, increment]
+  item_id "bigint unsigned" [not null]
+  buyer_id "bigint unsigned" [not null, note: '問い合わせたユーザー。出品者は items.seller_id を参照']
+  created_at datetime [not null]
+
+  indexes {
+    (item_id, buyer_id) [unique]
+  }
+}
+
+Table messages {
+  id "bigint unsigned" [pk, not null, increment]
+  conversation_id "bigint unsigned" [not null]
+  sender_id "bigint unsigned" [not null]
+  body text [not null, note: '1〜1,000文字']
+  created_at datetime [not null]
+
+  indexes {
+    (conversation_id, created_at, id)
+  }
+}
+
+Ref: items.seller_id > users.id [delete: restrict, update: restrict]
+Ref: items.id - purchases.item_id [delete: restrict, update: restrict]
+Ref: purchases.buyer_id > users.id [delete: restrict, update: restrict]
+Ref: conversations.item_id > items.id [delete: restrict, update: restrict]
+Ref: conversations.buyer_id > users.id [delete: restrict, update: restrict]
+Ref: messages.conversation_id > conversations.id [delete: restrict, update: restrict]
+Ref: messages.sender_id > users.id [delete: restrict, update: restrict]

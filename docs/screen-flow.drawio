@@ -1,0 +1,525 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="overview" name="全体の流れ">
+    <mxGraphModel page="1" pageWidth="1190" pageHeight="790" grid="1" gridSize="10">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="フリマサイトの画面遷移｜全体の流れ" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=36;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="50" y="35" width="1100" height="50" />
+        </mxCell>
+        <mxCell id="subtitle" value="商品一覧から、出品・問い合わせ・購入までをたどる" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=18;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="52" y="97" width="1060" height="28" />
+        </mxCell>
+        <mxCell id="browse" value="商品を選ぶ" source="home" target="detail" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;strokeColor=#537293;fontSize=12;labelBackgroundColor=#F6F8FC;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="154" y="290" />
+              <mxPoint x="705" y="290" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="query" value="検索" source="home" target="search" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;strokeColor=#537293;fontSize=12;labelBackgroundColor=#F6F8FC;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="result" value="選択" source="search" target="detail" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;strokeColor=#537293;fontSize=12;labelBackgroundColor=#F6F8FC;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tosell" value="出品する" source="home" target="sell" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;strokeColor=#537293;fontSize=12;labelBackgroundColor=#F6F8FC;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="27" y="352" />
+              <mxPoint x="27" y="191" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="draft" value="生成" source="sell" target="ai" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;strokeColor=#537293;fontSize=12;labelBackgroundColor=#F6F8FC;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="apply" value="反映" source="ai" target="sell" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;strokeColor=#537293;fontSize=12;labelBackgroundColor=#F6F8FC;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="publish" value="公開する" source="sell" target="detail" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;strokeColor=#537293;fontSize=12;labelBackgroundColor=#F6F8FC;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="430" y="262" />
+              <mxPoint x="760" y="262" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pay" value="購入手続きへ" source="detail" target="buy" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;strokeColor=#537293;fontSize=12;labelBackgroundColor=#F6F8FC;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="complete" value="購入を確定" source="buy" target="done" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;strokeColor=#537293;fontSize=12;labelBackgroundColor=#F6F8FC;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="login" value="ログイン" source="home" target="auth" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;strokeColor=#537293;fontSize=12;labelBackgroundColor=#F6F8FC;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="messages" value="メッセージ" source="home" target="list" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;strokeColor=#537293;fontSize=12;labelBackgroundColor=#F6F8FC;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="238" y="445" />
+              <mxPoint x="430" y="445" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="thread" value="開く" source="list" target="chat" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;strokeColor=#537293;fontSize=12;labelBackgroundColor=#F6F8FC;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="contact" value="問い合わせる" source="detail" target="chat" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;strokeColor=#537293;fontSize=12;labelBackgroundColor=#F6F8FC;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="home" value="ホーム・商品一覧" style="rounded=1;whiteSpace=wrap;html=0;fontSize=17;strokeColor=#90A5C1;fillColor=#FFFFFF;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="50" y="330" width="210" height="62" />
+        </mxCell>
+        <mxCell id="search" value="キーワード検索結果" style="rounded=1;whiteSpace=wrap;html=0;fontSize=17;strokeColor=#90A5C1;fillColor=#FFFFFF;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="325" y="330" width="210" height="62" />
+        </mxCell>
+        <mxCell id="detail" value="商品詳細" style="rounded=1;whiteSpace=wrap;html=0;fontSize=17;strokeColor=#90A5C1;fillColor=#FFFFFF;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="600" y="330" width="210" height="62" />
+        </mxCell>
+        <mxCell id="buy" value="購入確認ページ" style="rounded=1;whiteSpace=wrap;html=0;fontSize=17;strokeColor=#90A5C1;fillColor=#FFF3DF;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="920" y="330" width="210" height="62" />
+        </mxCell>
+        <mxCell id="sell" value="新規出品フォーム" style="rounded=1;whiteSpace=wrap;html=0;fontSize=17;strokeColor=#90A5C1;fillColor=#EAF2FF;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="325" y="161" width="210" height="62" />
+        </mxCell>
+        <mxCell id="ai" value="AIの説明文下書き" style="rounded=1;whiteSpace=wrap;html=0;fontSize=17;strokeColor=#90A5C1;fillColor=#EAF2FF;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="600" y="161" width="210" height="62" />
+        </mxCell>
+        <mxCell id="auth" value="ログイン／新規登録" style="rounded=1;whiteSpace=wrap;html=0;fontSize=17;strokeColor=#90A5C1;fillColor=#FFFFFF;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="50" y="525" width="210" height="62" />
+        </mxCell>
+        <mxCell id="list" value="DM一覧" style="rounded=1;whiteSpace=wrap;html=0;fontSize=17;strokeColor=#90A5C1;fillColor=#E5F4EE;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="325" y="525" width="210" height="62" />
+        </mxCell>
+        <mxCell id="chat" value="DMの会話画面" style="rounded=1;whiteSpace=wrap;html=0;fontSize=17;strokeColor=#90A5C1;fillColor=#E5F4EE;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="600" y="525" width="210" height="62" />
+        </mxCell>
+        <mxCell id="done" value="商品詳細・購入済み" style="rounded=1;whiteSpace=wrap;html=0;fontSize=17;strokeColor=#90A5C1;fillColor=#FFF3DF;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="920" y="525" width="210" height="62" />
+        </mxCell>
+        <mxCell id="auth-note" value="出品・購入・DMで未ログインなら認証へ。初回は表示名を登録し、元の画面へ戻ります。" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="52" y="648" width="1080" height="26" />
+        </mxCell>
+        <mxCell id="ai-note" value="AIの下書きは出品フォームで編集できます。新規問い合わせは販売中のみ。既存会話は売り切れ後も利用できます。" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="52" y="683" width="1080" height="26" />
+        </mxCell>
+        <mxCell id="buy-note" value="購入確認で先に買われていた場合は商品詳細へ戻り、「売り切れ」を表示します。" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="52" y="718" width="1080" height="26" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="flow-1" name="商品を探す・ログイン">
+    <mxGraphModel page="1" pageWidth="1190" pageHeight="790" grid="1" gridSize="10">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="01  商品を探す・ログイン" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=36;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="52" y="42" width="1080" height="49" />
+        </mxCell>
+        <mxCell id="sub" value="フリマサイト  /  画面遷移図" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="54" y="102" width="1000" height="29" />
+        </mxCell>
+        <mxCell id="lane-0" value="商品を見る" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=18;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="53" y="148" width="1040" height="26" />
+        </mxCell>
+        <mxCell id="n0-0" value="サイトを開く" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;strokeColor=#90A5C1;fillColor=#FFFFFF;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="52" y="182" width="205" height="54" />
+        </mxCell>
+        <mxCell id="n0-1" value="商品一覧" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;strokeColor=#90A5C1;fillColor=#FFFFFF;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="332" y="182" width="205" height="54" />
+        </mxCell>
+        <mxCell id="e0-1" value="ホームへ" source="n0-0" target="n0-1" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;strokeColor=#537293;fontSize=11;labelBackgroundColor=#F6F8FC;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="-17" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n0-2" value="商品詳細" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;strokeColor=#90A5C1;fillColor=#E4EFFD;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="612" y="182" width="205" height="54" />
+        </mxCell>
+        <mxCell id="e0-2" value="カードを選ぶ" source="n0-1" target="n0-2" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;strokeColor=#537293;fontSize=11;labelBackgroundColor=#F6F8FC;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="-17" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lane-1" value="キーワード検索" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=18;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="53" y="256" width="1040" height="26" />
+        </mxCell>
+        <mxCell id="n1-0" value="商品一覧" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;strokeColor=#90A5C1;fillColor=#FFFFFF;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="52" y="290" width="205" height="54" />
+        </mxCell>
+        <mxCell id="n1-1" value="絞り込んだ一覧" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;strokeColor=#90A5C1;fillColor=#FFFFFF;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="332" y="290" width="205" height="54" />
+        </mxCell>
+        <mxCell id="e1-1" value="検索する" source="n1-0" target="n1-1" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;strokeColor=#537293;fontSize=11;labelBackgroundColor=#F6F8FC;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="-17" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n1-2" value="商品詳細" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;strokeColor=#90A5C1;fillColor=#E4EFFD;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="612" y="290" width="205" height="54" />
+        </mxCell>
+        <mxCell id="e1-2" value="カードを選ぶ" source="n1-1" target="n1-2" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;strokeColor=#537293;fontSize=11;labelBackgroundColor=#F6F8FC;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="-17" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lane-2" value="プロフィール未登録の場合" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=18;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="53" y="364" width="1040" height="26" />
+        </mxCell>
+        <mxCell id="n2-0" value="ログイン／新規登録" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;strokeColor=#90A5C1;fillColor=#FFFFFF;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="52" y="398" width="205" height="54" />
+        </mxCell>
+        <mxCell id="n2-1" value="プロフィール確認" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;strokeColor=#90A5C1;fillColor=#FFFFFF;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="332" y="398" width="205" height="54" />
+        </mxCell>
+        <mxCell id="e2-1" value="認証成功" source="n2-0" target="n2-1" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;strokeColor=#537293;fontSize=11;labelBackgroundColor=#F6F8FC;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="-17" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n2-2" value="表示名を登録" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;strokeColor=#90A5C1;fillColor=#FFFFFF;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="612" y="398" width="205" height="54" />
+        </mxCell>
+        <mxCell id="e2-2" value="未登録" source="n2-1" target="n2-2" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;strokeColor=#537293;fontSize=11;labelBackgroundColor=#F6F8FC;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="-17" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n2-3" value="元の画面へ" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;strokeColor=#90A5C1;fillColor=#E4EFFD;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="892" y="398" width="205" height="54" />
+        </mxCell>
+        <mxCell id="e2-3" value="保存成功" source="n2-2" target="n2-3" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;strokeColor=#537293;fontSize=11;labelBackgroundColor=#F6F8FC;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="-17" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lane-3" value="プロフィール登録済みの場合" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=18;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="53" y="472" width="1040" height="26" />
+        </mxCell>
+        <mxCell id="n3-0" value="プロフィール確認" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;strokeColor=#90A5C1;fillColor=#FFFFFF;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="52" y="506" width="205" height="54" />
+        </mxCell>
+        <mxCell id="n3-1" value="元の画面へ" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;strokeColor=#90A5C1;fillColor=#E4EFFD;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="332" y="506" width="205" height="54" />
+        </mxCell>
+        <mxCell id="e3-1" value="登録済み" source="n3-0" target="n3-1" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;strokeColor=#537293;fontSize=11;labelBackgroundColor=#F6F8FC;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="-17" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note-0" value="• 商品一覧・詳細はログインなしで閲覧できます。" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="54" y="599" width="1080" height="30" />
+        </mxCell>
+        <mxCell id="note-1" value="• ホームからは一覧へ、途中からは同じ商品の購入確認・問い合わせ、または出品画面へ戻り、操作を再開します。" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="54" y="633" width="1080" height="30" />
+        </mxCell>
+        <mxCell id="note-2" value="• 検索結果0件は絞り込み条件を変更。通信失敗時は条件を残して再試行できます。" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="54" y="667" width="1080" height="30" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="flow-2" name="出品・AI説明文補助">
+    <mxGraphModel page="1" pageWidth="1190" pageHeight="790" grid="1" gridSize="10">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="02  出品・AI説明文補助" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=36;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="52" y="42" width="1080" height="49" />
+        </mxCell>
+        <mxCell id="sub" value="フリマサイト  /  画面遷移図" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="54" y="102" width="1000" height="29" />
+        </mxCell>
+        <mxCell id="lane-0" value="出品フォームを開く" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=18;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="53" y="148" width="1040" height="26" />
+        </mxCell>
+        <mxCell id="n0-0" value="商品一覧" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;strokeColor=#90A5C1;fillColor=#FFFFFF;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="52" y="182" width="205" height="54" />
+        </mxCell>
+        <mxCell id="n0-1" value="認証・プロフィール確認" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;strokeColor=#90A5C1;fillColor=#FFFFFF;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="332" y="182" width="205" height="54" />
+        </mxCell>
+        <mxCell id="e0-1" value="未ログインで出品" source="n0-0" target="n0-1" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;strokeColor=#537293;fontSize=11;labelBackgroundColor=#F6F8FC;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="-17" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n0-2" value="新規出品" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;strokeColor=#90A5C1;fillColor=#E4EFFD;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="612" y="182" width="205" height="54" />
+        </mxCell>
+        <mxCell id="e0-2" value="登録済み" source="n0-1" target="n0-2" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;strokeColor=#537293;fontSize=11;labelBackgroundColor=#F6F8FC;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="-17" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lane-1" value="説明文の下書き" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=18;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="53" y="256" width="1040" height="26" />
+        </mxCell>
+        <mxCell id="n1-0" value="新規出品" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;strokeColor=#90A5C1;fillColor=#FFFFFF;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="52" y="290" width="205" height="54" />
+        </mxCell>
+        <mxCell id="n1-1" value="商品名・特徴を入力" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;strokeColor=#90A5C1;fillColor=#FFFFFF;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="332" y="290" width="205" height="54" />
+        </mxCell>
+        <mxCell id="e1-1" value="入力する" source="n1-0" target="n1-1" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;strokeColor=#537293;fontSize=11;labelBackgroundColor=#F6F8FC;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="-17" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n1-2" value="AIが下書きを提示" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;strokeColor=#90A5C1;fillColor=#FFFFFF;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="612" y="290" width="205" height="54" />
+        </mxCell>
+        <mxCell id="e1-2" value="下書きを作る" source="n1-1" target="n1-2" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;strokeColor=#537293;fontSize=11;labelBackgroundColor=#F6F8FC;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="-17" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n1-3" value="説明欄に反映" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;strokeColor=#90A5C1;fillColor=#E4EFFD;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="892" y="290" width="205" height="54" />
+        </mxCell>
+        <mxCell id="e1-3" value="確認して使う" source="n1-2" target="n1-3" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;strokeColor=#537293;fontSize=11;labelBackgroundColor=#F6F8FC;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="-17" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lane-2" value="公開する" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=18;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="53" y="364" width="1040" height="26" />
+        </mxCell>
+        <mxCell id="n2-0" value="新規出品" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;strokeColor=#90A5C1;fillColor=#FFFFFF;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="52" y="398" width="205" height="54" />
+        </mxCell>
+        <mxCell id="n2-1" value="説明を確認・編集" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;strokeColor=#90A5C1;fillColor=#FFFFFF;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="332" y="398" width="205" height="54" />
+        </mxCell>
+        <mxCell id="e2-1" value="手入力も可" source="n2-0" target="n2-1" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;strokeColor=#537293;fontSize=11;labelBackgroundColor=#F6F8FC;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="-17" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n2-2" value="公開した商品の詳細" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;strokeColor=#90A5C1;fillColor=#E4EFFD;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="612" y="398" width="205" height="54" />
+        </mxCell>
+        <mxCell id="e2-2" value="公開する" source="n2-1" target="n2-2" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;strokeColor=#537293;fontSize=11;labelBackgroundColor=#F6F8FC;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="-17" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note-0" value="• 初回は表示名を登録してフォームへ。キャンセルで商品一覧へ。写真は任意のHTTPS URLを1件入力できます。" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="54" y="599" width="1080" height="30" />
+        </mxCell>
+        <mxCell id="note-1" value="• AI生成中は生成ボタンを無効にします。失敗しても入力・既存の説明文を保持し、手入力または再試行。" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="54" y="633" width="1080" height="30" />
+        </mxCell>
+        <mxCell id="note-2" value="• 下書きは生成時に保存されません。既存の説明を置き換える場合は本人が反映を選びます。" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="54" y="667" width="1080" height="30" />
+        </mxCell>
+        <mxCell id="note-3" value="• 入力エラーはフォームで修正。公開結果が不明なら同じID・同じ内容で再送し、返された商品詳細へ進みます。" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="54" y="701" width="1080" height="30" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="flow-3" name="購入する">
+    <mxGraphModel page="1" pageWidth="1190" pageHeight="790" grid="1" gridSize="10">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="03  購入する" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=36;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="52" y="42" width="1080" height="49" />
+        </mxCell>
+        <mxCell id="sub" value="フリマサイト  /  画面遷移図" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="54" y="102" width="1000" height="29" />
+        </mxCell>
+        <mxCell id="lane-0" value="未ログイン" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=18;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="53" y="148" width="1040" height="26" />
+        </mxCell>
+        <mxCell id="n0-0" value="商品詳細" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;strokeColor=#90A5C1;fillColor=#FFFFFF;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="52" y="182" width="205" height="54" />
+        </mxCell>
+        <mxCell id="n0-1" value="認証・プロフィール確認" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;strokeColor=#90A5C1;fillColor=#FFFFFF;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="332" y="182" width="205" height="54" />
+        </mxCell>
+        <mxCell id="e0-1" value="購入手続きへ" source="n0-0" target="n0-1" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;strokeColor=#537293;fontSize=11;labelBackgroundColor=#F6F8FC;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="-17" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n0-2" value="購入確認ページ" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;strokeColor=#90A5C1;fillColor=#E4EFFD;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="612" y="182" width="205" height="54" />
+        </mxCell>
+        <mxCell id="e0-2" value="登録済み" source="n0-1" target="n0-2" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;strokeColor=#537293;fontSize=11;labelBackgroundColor=#F6F8FC;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="-17" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lane-1" value="ログイン済み" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=18;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="53" y="256" width="1040" height="26" />
+        </mxCell>
+        <mxCell id="n1-0" value="商品詳細" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;strokeColor=#90A5C1;fillColor=#FFFFFF;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="52" y="290" width="205" height="54" />
+        </mxCell>
+        <mxCell id="n1-1" value="購入確認ページ" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;strokeColor=#90A5C1;fillColor=#FFFFFF;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="332" y="290" width="205" height="54" />
+        </mxCell>
+        <mxCell id="e1-1" value="購入手続きへ" source="n1-0" target="n1-1" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;strokeColor=#537293;fontSize=11;labelBackgroundColor=#F6F8FC;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="-17" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n1-2" value="商品詳細・購入済み" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;strokeColor=#90A5C1;fillColor=#E4EFFD;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="612" y="290" width="205" height="54" />
+        </mxCell>
+        <mxCell id="e1-2" value="購入を確定" source="n1-1" target="n1-2" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;strokeColor=#537293;fontSize=11;labelBackgroundColor=#F6F8FC;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="-17" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lane-2" value="他の人が先に購入" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=18;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="53" y="364" width="1040" height="26" />
+        </mxCell>
+        <mxCell id="n2-0" value="購入確認ページ" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;strokeColor=#90A5C1;fillColor=#FFFFFF;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="52" y="398" width="205" height="54" />
+        </mxCell>
+        <mxCell id="n2-1" value="商品詳細・売り切れ" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;strokeColor=#90A5C1;fillColor=#E4EFFD;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="332" y="398" width="205" height="54" />
+        </mxCell>
+        <mxCell id="e2-1" value="購入確定時に判明" source="n2-0" target="n2-1" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;strokeColor=#537293;fontSize=11;labelBackgroundColor=#F6F8FC;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="-17" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note-0" value="• 商品名・任意の写真・価格を表示。確定ボタン付近に「このデモでは決済は行いません」と表示します。" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="54" y="599" width="1080" height="30" />
+        </mxCell>
+        <mxCell id="note-1" value="• 自分の商品は購入できません。購入済みの本人には「購入済み」、他の閲覧者には「売り切れ」。" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="54" y="633" width="1080" height="30" />
+        </mxCell>
+        <mxCell id="note-2" value="• 初回は表示名登録後、同じ商品の購入確認へ。キャンセルは詳細へ。二重クリックを防ぎ、結果不明時は詳細を再取得。" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="54" y="667" width="1080" height="30" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="flow-4" name="問い合わせ・DM">
+    <mxGraphModel page="1" pageWidth="1190" pageHeight="790" grid="1" gridSize="10">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="04  問い合わせ・DM" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=36;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="52" y="42" width="1080" height="49" />
+        </mxCell>
+        <mxCell id="sub" value="フリマサイト  /  画面遷移図" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="54" y="102" width="1000" height="29" />
+        </mxCell>
+        <mxCell id="lane-0" value="買い手が問い合わせる" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=18;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="53" y="148" width="1040" height="26" />
+        </mxCell>
+        <mxCell id="n0-0" value="商品詳細" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;strokeColor=#90A5C1;fillColor=#FFFFFF;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="52" y="182" width="205" height="54" />
+        </mxCell>
+        <mxCell id="n0-1" value="新規入力／既存会話" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;strokeColor=#90A5C1;fillColor=#FFFFFF;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="332" y="182" width="205" height="54" />
+        </mxCell>
+        <mxCell id="e0-1" value="会話を確認" source="n0-0" target="n0-1" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;strokeColor=#537293;fontSize=11;labelBackgroundColor=#F6F8FC;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="-17" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n0-2" value="メッセージ履歴" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;strokeColor=#90A5C1;fillColor=#E4EFFD;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="612" y="182" width="205" height="54" />
+        </mxCell>
+        <mxCell id="e0-2" value="送信成功" source="n0-1" target="n0-2" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;strokeColor=#537293;fontSize=11;labelBackgroundColor=#F6F8FC;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="-17" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lane-1" value="売り手が返信する" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=18;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="53" y="256" width="1040" height="26" />
+        </mxCell>
+        <mxCell id="n1-0" value="自分の商品詳細" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;strokeColor=#90A5C1;fillColor=#FFFFFF;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="52" y="290" width="205" height="54" />
+        </mxCell>
+        <mxCell id="n1-1" value="商品別の会話一覧" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;strokeColor=#90A5C1;fillColor=#FFFFFF;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="332" y="290" width="205" height="54" />
+        </mxCell>
+        <mxCell id="e1-1" value="会話一覧へ" source="n1-0" target="n1-1" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;strokeColor=#537293;fontSize=11;labelBackgroundColor=#F6F8FC;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="-17" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n1-2" value="会話画面" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;strokeColor=#90A5C1;fillColor=#FFFFFF;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="612" y="290" width="205" height="54" />
+        </mxCell>
+        <mxCell id="e1-2" value="会話を選ぶ" source="n1-1" target="n1-2" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;strokeColor=#537293;fontSize=11;labelBackgroundColor=#F6F8FC;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="-17" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n1-3" value="メッセージ履歴" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;strokeColor=#90A5C1;fillColor=#E4EFFD;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="892" y="290" width="205" height="54" />
+        </mxCell>
+        <mxCell id="e1-3" value="返信成功" source="n1-2" target="n1-3" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;strokeColor=#537293;fontSize=11;labelBackgroundColor=#F6F8FC;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="-17" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lane-2" value="ログインが必要な場合" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=18;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="53" y="364" width="1040" height="26" />
+        </mxCell>
+        <mxCell id="n2-0" value="問い合わせ／DM一覧" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;strokeColor=#90A5C1;fillColor=#FFFFFF;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="52" y="398" width="205" height="54" />
+        </mxCell>
+        <mxCell id="n2-1" value="認証・プロフィール確認" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;strokeColor=#90A5C1;fillColor=#FFFFFF;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="332" y="398" width="205" height="54" />
+        </mxCell>
+        <mxCell id="e2-1" value="未ログイン" source="n2-0" target="n2-1" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;strokeColor=#537293;fontSize=11;labelBackgroundColor=#F6F8FC;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="-17" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n2-2" value="元の行き先" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;strokeColor=#90A5C1;fillColor=#E4EFFD;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="612" y="398" width="205" height="54" />
+        </mxCell>
+        <mxCell id="e2-2" value="登録済み" source="n2-1" target="n2-2" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;strokeColor=#537293;fontSize=11;labelBackgroundColor=#F6F8FC;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="-17" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note-0" value="• 販売中なら新規の問い合わせができます。初回送信前に売り切れたら本文を保持し、新規送信を閉じます。" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="54" y="599" width="1080" height="30" />
+        </mxCell>
+        <mxCell id="note-1" value="• 既存会話は販売終了後も当事者が閲覧・返信できます。送信結果が不明なら本文を残し、履歴を再取得します。" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="54" y="633" width="1080" height="30" />
+        </mxCell>
+        <mxCell id="note-2" value="• 古い履歴は表示中の最古のメッセージより前を読み込みます。商品名から詳細へ戻れます。" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="54" y="667" width="1080" height="30" />
+        </mxCell>
+        <mxCell id="note-3" value="• PCでは左に会話一覧、右に会話を表示。ホームのDM一覧からも会話相手を選べます。" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontColor=#162C49;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="54" y="701" width="1080" height="30" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
