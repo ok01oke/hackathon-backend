@@ -66,42 +66,54 @@ func internal(w http.ResponseWriter, err error) {
 	fail(w, 500, "INTERNAL_ERROR", "商品情報を処理できませんでした")
 }
 func (api API) Register(mux *http.ServeMux) {
+	mux.HandleFunc("GET /conversations", api.directMessages(api.conversations))
+	mux.HandleFunc("POST /items/{item_id}/messages", api.directMessages(api.sendMessage))
+	mux.HandleFunc("GET /conversations/{conversation_id}/messages", api.directMessages(api.history))
+	mux.HandleFunc("POST /conversations/{conversation_id}/messages", api.directMessages(api.sendMessage))
 	mux.HandleFunc("GET /items", api.serve)
 	mux.HandleFunc("POST /items", api.serve)
 	mux.HandleFunc("GET /items/{item_id}", api.serve)
 	mux.HandleFunc("POST /items/{item_id}/purchase", api.serve)
 }
-func (api API) serve(w http.ResponseWriter, r *http.Request) {
-	ctx, cancel := context.WithTimeout(r.Context(), 10*time.Second)
-	defer cancel()
+func (api API) viewer(ctx context.Context, w http.ResponseWriter, r *http.Request, required bool) (uint64, bool) {
 	var viewer uint64
-	if r.Header.Values("Authorization") != nil || r.Method == "POST" {
+	if r.Header.Values("Authorization") != nil || required {
 		parts := strings.Fields(r.Header.Get("Authorization"))
 		if len(parts) != 2 || !strings.EqualFold(parts[0], "Bearer") {
 			fail(w, 401, "UNAUTHENTICATED", "ログインしてください")
-			return
+			return 0, false
 		}
 		if api.VerifyUID == nil {
 			fail(w, 503, "AUTH_UNAVAILABLE", "認証を利用できません")
-			return
+			return 0, false
 		}
 		uid, err := api.VerifyUID(ctx, parts[1])
 		if err != nil {
 			fail(w, 401, "UNAUTHENTICATED", "ログインしてください")
-			return
+			return 0, false
 		}
 		err = api.DB.QueryRowContext(ctx, "SELECT id FROM users WHERE firebase_uid=?", uid).Scan(&viewer)
-		if errors.Is(err, sql.ErrNoRows) && (r.Method == http.MethodGet || r.Method == http.MethodHead) {
+		if errors.Is(err, sql.ErrNoRows) && !required {
 			err = nil // A signed-in visitor may browse before creating a profile.
 		}
 		if errors.Is(err, sql.ErrNoRows) {
 			fail(w, 409, "PROFILE_REQUIRED", "プロフィールを登録してください")
-			return
+			return 0, false
 		}
 		if err != nil {
 			internal(w, err)
-			return
+			return 0, false
 		}
+	}
+	return viewer, true
+}
+
+func (api API) serve(w http.ResponseWriter, r *http.Request) {
+	ctx, cancel := context.WithTimeout(r.Context(), 10*time.Second)
+	defer cancel()
+	viewer, ok := api.viewer(ctx, w, r, r.Method == http.MethodPost)
+	if !ok {
+		return
 	}
 	if raw := r.PathValue("item_id"); raw != "" {
 		id, err := strconv.ParseUint(raw, 10, 64)
