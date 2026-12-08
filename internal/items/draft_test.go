@@ -65,7 +65,7 @@ func TestGenerateDraft(t *testing.T) {
 	}
 }
 
-func TestPhotoDraftWithoutMemo(t *testing.T) {
+func TestDraftFromPhotoAlone(t *testing.T) {
 	var photo bytes.Buffer
 	if err := jpeg.Encode(&photo, image.NewGray(image.Rect(0, 0, 2, 2)), nil); err != nil {
 		t.Fatal(err)
@@ -81,7 +81,7 @@ func TestPhotoDraftWithoutMemo(t *testing.T) {
 		photo  string
 		status int
 	}{{encoded, 200}, {"", 400}, {"dGV4dA==", 400}} {
-		body, _ := json.Marshal(gemini.ProductNotes{Title: "商品", Image: tc.photo})
+		body, _ := json.Marshal(gemini.ProductNotes{Image: tc.photo})
 		r := httptest.NewRequest("POST", "/items/description-draft", bytes.NewReader(body))
 		w := httptest.NewRecorder()
 		api.generateDraft(r.Context(), w, r)

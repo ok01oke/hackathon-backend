@@ -38,7 +38,7 @@ func (api API) generateDraft(ctx context.Context, w http.ResponseWriter, r *http
 	notes.Title = strings.TrimSpace(notes.Title)
 	notes.Details = strings.TrimSpace(notes.Details)
 	fields := map[string]string{}
-	if notes.Title == "" || utf8.RuneCountInString(notes.Title) > 100 {
+	if (notes.Title == "" && notes.Image == "") || utf8.RuneCountInString(notes.Title) > 100 {
 		fields["title"] = "商品名は1〜100文字で入力してください"
 	}
 	if (notes.Image == "" && notes.Details == "") || utf8.RuneCountInString(notes.Details) > 1000 {
