@@ -18,7 +18,7 @@ import (
 )
 
 type API struct {
-	GenerateDraft func(context.Context, gemini.ProductNotes) (string, error)
+	GenerateDraft func(context.Context, gemini.ProductNotes) (gemini.Draft, error)
 	DB            *sql.DB
 	VerifyUID     func(context.Context, string) (string, error)
 }

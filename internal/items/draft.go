@@ -51,7 +51,7 @@ func (api API) generateDraft(ctx context.Context, w http.ResponseWriter, r *http
 		write(w, 400, map[string]any{"error": map[string]any{"code": "INVALID_INPUT", "message": "入力内容を確認してください", "field_errors": fields}})
 		return
 	}
-	description, err := api.GenerateDraft(ctx, notes)
+	draft, err := api.GenerateDraft(ctx, notes)
 	if err != nil {
 		var upstream *googleapi.Error
 		if errors.As(err, &upstream) {
@@ -62,12 +62,13 @@ func (api API) generateDraft(ctx context.Context, w http.ResponseWriter, r *http
 		fail(w, 503, "AI_DRAFT_UNAVAILABLE", "下書きを生成できませんでした。再試行するか、説明を手入力してください")
 		return
 	}
-	description = strings.TrimSpace(description)
-	if description == "" || utf8.RuneCountInString(description) > 2000 {
+	draft.Title = strings.TrimSpace(draft.Title)
+	draft.Description = strings.TrimSpace(draft.Description)
+	if draft.Title == "" || utf8.RuneCountInString(draft.Title) > 100 || draft.Description == "" || utf8.RuneCountInString(draft.Description) > 2000 {
 		fail(w, 422, "DESCRIPTION_DRAFT_UNAVAILABLE", "特徴メモを補足するか、説明を手入力してください")
 		return
 	}
-	write(w, 200, map[string]string{"description": description})
+	write(w, 200, draft)
 }
 
 func validDraftImage(encoded string) bool {

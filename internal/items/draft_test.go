@@ -42,23 +42,24 @@ func TestGenerateDraft(t *testing.T) {
 		{"upstream error", valid, "", errors.New("offline"), 503, "AI_DRAFT_UNAVAILABLE"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			api := API{GenerateDraft: func(_ context.Context, notes gemini.ProductNotes) (string, error) {
+			api := API{GenerateDraft: func(_ context.Context, notes gemini.ProductNotes) (gemini.Draft, error) {
 				if tc.status == 400 || notes.Title != "パーカー" || notes.Details != "ピンク" {
 					t.Fatalf("unexpected notes: %+v", notes)
 				}
-				return tc.draft, tc.err
+				return gemini.Draft{Title: "ネイビーのパーカー", Description: tc.draft}, tc.err
 			}}
 			r := httptest.NewRequest("POST", "/items/description-draft", strings.NewReader(tc.input))
 			w := httptest.NewRecorder()
 			api.generateDraft(r.Context(), w, r)
 			var response struct {
+				Title       string
 				Description string
 				Error       struct{ Code string }
 			}
 			if err := json.Unmarshal(w.Body.Bytes(), &response); err != nil {
 				t.Fatal(err)
 			}
-			if w.Code != tc.status || response.Error.Code != tc.code || (tc.status == 200 && response.Description != "ピンクのパーカーです。") {
+			if w.Code != tc.status || response.Error.Code != tc.code || (tc.status == 200 && (response.Description != "ピンクのパーカーです。" || response.Title != "ネイビーのパーカー")) {
 				t.Fatalf("status=%d body=%s", w.Code, w.Body.String())
 			}
 		})
@@ -71,11 +72,11 @@ func TestDraftFromPhotoAlone(t *testing.T) {
 		t.Fatal(err)
 	}
 	encoded := base64.StdEncoding.EncodeToString(photo.Bytes())
-	api := API{GenerateDraft: func(_ context.Context, notes gemini.ProductNotes) (string, error) {
+	api := API{GenerateDraft: func(_ context.Context, notes gemini.ProductNotes) (gemini.Draft, error) {
 		if notes.Image != encoded || notes.Details != "" {
 			t.Fatal("unexpected generation input")
 		}
-		return "グレーの商品です。", nil
+		return gemini.Draft{Title: "グレーの商品", Description: "グレーの商品です。"}, nil
 	}}
 	for _, tc := range []struct {
 		photo  string
