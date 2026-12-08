@@ -1,9 +1,12 @@
 package items
 
 import (
+	"bytes"
 	"context"
+	"encoding/base64"
 	"encoding/json"
 	"errors"
+	"image/jpeg"
 	"io"
 	"log"
 	"net/http"
@@ -26,7 +29,7 @@ func (api API) descriptionDraft(w http.ResponseWriter, r *http.Request) {
 
 func (api API) generateDraft(ctx context.Context, w http.ResponseWriter, r *http.Request) {
 	var notes gemini.ProductNotes
-	dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, 16384))
+	dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, int64(base64.StdEncoding.EncodedLen(1<<20)+16384)))
 	dec.DisallowUnknownFields()
 	if dec.Decode(&notes) != nil || dec.Decode(new(any)) != io.EOF {
 		fail(w, 400, "INVALID_INPUT", "商品名と特徴メモを確認してください")
@@ -38,8 +41,11 @@ func (api API) generateDraft(ctx context.Context, w http.ResponseWriter, r *http
 	if notes.Title == "" || utf8.RuneCountInString(notes.Title) > 100 {
 		fields["title"] = "商品名は1〜100文字で入力してください"
 	}
-	if notes.Details == "" || utf8.RuneCountInString(notes.Details) > 1000 {
+	if (notes.Image == "" && notes.Details == "") || utf8.RuneCountInString(notes.Details) > 1000 {
 		fields["details"] = "特徴メモは1〜1,000文字で入力してください"
+	}
+	if notes.Image != "" && !validDraftImage(notes.Image) {
+		fields["image"] = "写真を読み込めませんでした。別の写真を選んでください"
 	}
 	if len(fields) > 0 {
 		write(w, 400, map[string]any{"error": map[string]any{"code": "INVALID_INPUT", "message": "入力内容を確認してください", "field_errors": fields}})
@@ -62,4 +68,17 @@ func (api API) generateDraft(ctx context.Context, w http.ResponseWriter, r *http
 		return
 	}
 	write(w, 200, map[string]string{"description": description})
+}
+
+func validDraftImage(encoded string) bool {
+	data, err := base64.StdEncoding.DecodeString(encoded)
+	if err != nil || len(data) > 1<<20 {
+		return false
+	}
+	config, err := jpeg.DecodeConfig(bytes.NewReader(data))
+	if err != nil || config.Width > 1024 || config.Height > 1024 {
+		return false
+	}
+	_, err = jpeg.Decode(bytes.NewReader(data))
+	return err == nil
 }

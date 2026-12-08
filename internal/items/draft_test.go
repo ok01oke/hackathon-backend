@@ -1,9 +1,13 @@
 package items
 
 import (
+	"bytes"
 	"context"
+	"encoding/base64"
 	"encoding/json"
 	"errors"
+	"image"
+	"image/jpeg"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -58,5 +62,31 @@ func TestGenerateDraft(t *testing.T) {
 				t.Fatalf("status=%d body=%s", w.Code, w.Body.String())
 			}
 		})
+	}
+}
+
+func TestPhotoDraftWithoutMemo(t *testing.T) {
+	var photo bytes.Buffer
+	if err := jpeg.Encode(&photo, image.NewGray(image.Rect(0, 0, 2, 2)), nil); err != nil {
+		t.Fatal(err)
+	}
+	encoded := base64.StdEncoding.EncodeToString(photo.Bytes())
+	api := API{GenerateDraft: func(_ context.Context, notes gemini.ProductNotes) (string, error) {
+		if notes.Image != encoded || notes.Details != "" {
+			t.Fatal("unexpected generation input")
+		}
+		return "グレーの商品です。", nil
+	}}
+	for _, tc := range []struct {
+		photo  string
+		status int
+	}{{encoded, 200}, {"", 400}, {"dGV4dA==", 400}} {
+		body, _ := json.Marshal(gemini.ProductNotes{Title: "商品", Image: tc.photo})
+		r := httptest.NewRequest("POST", "/items/description-draft", bytes.NewReader(body))
+		w := httptest.NewRecorder()
+		api.generateDraft(r.Context(), w, r)
+		if w.Code != tc.status {
+			t.Fatalf("status=%d expected=%d", w.Code, tc.status)
+		}
 	}
 }
